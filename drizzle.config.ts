@@ -5,6 +5,6 @@ export default defineConfig({
   schema: './src/db/schema.ts',
   dialect: 'postgresql',
   dbCredentials: {
-    url: process.env.DATABASE_URL || "postgresql://neondb_owner:npg_dOYs1VeNkE6B@ep-gentle-rice-a1voph97-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+    url: process.env.DATABASE_URL || "postgresql://neondb_owner:npg_ME3bS0qVtmYQ@ep-bold-sea-a1vkz2cp-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
   },
 })
