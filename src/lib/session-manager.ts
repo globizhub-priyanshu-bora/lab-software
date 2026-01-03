@@ -20,33 +20,36 @@ export interface SessionData {
 const sessions = new Map<string, SessionData>();
 
 // Session configuration
-const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes of inactivity
-const SESSION_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours absolute max
+// UPDATED: 7 days inactivity timeout, 15 days absolute max
+const SESSION_TIMEOUT_MS = 7 * 24 * 60 * 60 * 1000; // 7 days of inactivity before auto-logout
+const SESSION_MAX_AGE_MS = 15 * 24 * 60 * 60 * 1000; // 15 days absolute max session duration
 
-// Cleanup interval - every 5 minutes
+// Cleanup interval - every 1 hour to save resources on Vercel
 const cleanupInterval = setInterval(() => {
   const now = Date.now();
   let cleaned = 0;
   
   for (const [sessionId, session] of sessions.entries()) {
-    // Remove if inactive for too long
+    // Remove if inactive for too long (7 days)
     if (now - session.lastActivity > SESSION_TIMEOUT_MS) {
       sessions.delete(sessionId);
       cleaned++;
+      console.log(`Removed session ${sessionId} due to 7-day inactivity`);
       continue;
     }
     
-    // Remove if absolute max age reached
+    // Remove if absolute max age reached (15 days)
     if (now - session.createdAt > SESSION_MAX_AGE_MS) {
       sessions.delete(sessionId);
       cleaned++;
+      console.log(`Removed session ${sessionId} due to 15-day max age`);
     }
   }
   
   if (cleaned > 0) {
     console.log(`��� Cleaned up ${cleaned} expired sessions`);
   }
-}, 5 * 60 * 1000);
+}, 60 * 60 * 1000);
 
 // Prevent memory leaks
 if (typeof process !== 'undefined') {

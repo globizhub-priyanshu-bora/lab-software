@@ -31,7 +31,7 @@ export function useActivityTracker() {
       // Clear existing timeout
       clearTimeout(activityTimeout);
 
-      // Send keep-alive every 10 minutes of activity
+      // Send keep-alive every 6 hours of activity to prevent 7-day inactivity timeout
       activityTimeout = setTimeout(async () => {
         try {
           await fetch('/api/session/keep-alive', {
@@ -41,7 +41,7 @@ export function useActivityTracker() {
         } catch (error) {
           console.error('Error keeping session alive:', error);
         }
-      }, 10 * 60 * 1000);
+      }, 6 * 60 * 60 * 1000); // 6 hours
     };
 
     // Add event listeners

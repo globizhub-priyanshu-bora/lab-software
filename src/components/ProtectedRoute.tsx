@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { hasRoleAccess } from '@/lib/permission-manager';
 import { getCurrentUser, logoutUser } from '@/routes/apis/auth-apis';
+import { useActivityTracker } from '@/hooks/useSessionMonitor';
 import { toast } from '@/lib/toast';
 
 export interface User {
@@ -43,6 +44,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Track user activity to keep session alive
+  useActivityTracker();
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -93,7 +97,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     try {
       const result = await logoutUser({});
       if (result.success) {
-        toast.success('Logged out successfully');
+        toast.success('Logged out successfully!');
         setUser(null);
         navigate({ to: '/' });
       } else {

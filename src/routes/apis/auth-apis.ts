@@ -241,7 +241,7 @@ export const loginUser = createServerFn({ method: 'POST' })
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
-        maxAge: 86400,
+        maxAge: 15 * 24 * 60 * 60, // 15 days in seconds
         path: '/',
       });
 
